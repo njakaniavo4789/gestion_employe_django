@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="forest">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmer la suppression</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet">
+</head>
+<body class="bg-base-200 min-h-screen flex items-center justify-center p-6">
+
+    <div class="card w-full max-w-md bg-base-100 shadow-xl">
+
+        <div class="card-body items-center text-center">
+
+            <h2 class="card-title text-error text-2xl mb-4">Attention !</h2>
+            
+            <p class="text-lg mb-6">
+                Voulez-vous vraiment supprimer l'employé :<br>
+                <strong class="text-primary">{{ employe.nom }}</strong> ?
+            </p>
+
+            <p class="text-sm text-base-content/70 mb-8">
+                Cette action est irréversible.
+            </p>
+
+            <div class="card-actions space-x-4">
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-error btn-lg">
+                        Oui, supprimer
+                    </button>
+                </form>
+                
+                <a href="{% url 'liste_employe' %}" class="btn btn-outline btn-lg">
+                    Annuler
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

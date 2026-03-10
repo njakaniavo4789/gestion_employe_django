@@ -1,18 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="forest">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste Employe</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet">
+
+<title>Liste Employé</title>
+
 </head>
-<body>
-    {% for emp in employes %}
-       <p>Nom: {{ emp.nom }}</p>
-       <p>Email: {{ emp.email }}</p>
-       <p>Salaire: {{ emp.salaire }}</p>
-       <hr>
-    {% empty %}
-       <p>Aucun employé trouvé.</p>
-    {% endfor %}
+
+<body class="bg-base-200 min-h-screen p-10">
+
+<div class="max-w-5xl mx-auto">
+
+<!-- HEADER -->
+<div class="flex justify-between items-center mb-6">
+
+<h1 class="text-3xl font-bold">
+Gestion des Employés
+</h1>
+
+<a class="btn btn-primary" href="{% url 'ajouter_employe' %}">
++ Ajouter Employé
+</a>
+
+</div>
+
+
+<!-- TABLE -->
+<div class="card bg-base-100 shadow-xl">
+
+<div class="card-body">
+
+<div class="overflow-x-auto">
+
+<table class="table table-zebra">
+
+<thead>
+<tr>
+<th>Nom</th>
+<th>Email</th>
+<th>Salaire</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for emp in employes %}
+
+<tr>
+
+<td class="font-semibold">
+{{ emp.nom }}
+</td>
+
+<td>
+{{ emp.email }}
+</td>
+
+<td>
+<span class="badge badge-success">
+{{ emp.salaire }} $
+</span>
+</td>
+
+<td class="space-x-2">
+
+<a href="{% url 'modifier_employe' pk=emp.id %}">Modifier</a>
+
+<form action="{% url 'supprimer_employe' emp.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" 
+            class="btn btn-error btn-sm"
+            onclick="return confirm('Vraiment supprimer {{ emp.nom|escapejs }} ?')">
+        Supprimer
+    </button>
+</form>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4" class="text-center text-gray-400">
+Aucun employé trouvé
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 </body>
+
 </html>
